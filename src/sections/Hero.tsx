@@ -47,12 +47,12 @@ export default function Hero() {
   return (
     <section className="hero frame" id="top" data-block="gzk-hero" ref={root}>
       <div className="hero__panel panel">
-        <Ticker items={['Screen-free khela', 'Bangla first', 'Checked by Goozookaa ✓', 'Age 2–6', 'Cash on delivery', <span key="bn" lang="bn">শেখার খেলা</span>]} speed={50} />
+        <Ticker items={['Screen-free khela', 'Bangla first', 'Checked by Goozookaa ✓', 'Age 2–6', 'Cash on delivery', <span key="bn" lang="bn">স্ক্রিন বন্ধ, মজা চালু!</span>]} speed={50} />
         <div className="hero__stage">
           <span className="hero__dot hero__dot--a" aria-hidden="true" />
           <span className="hero__dot hero__dot--b" aria-hidden="true" />
           <span className="hero__dot hero__dot--c" aria-hidden="true" />
-          <p className="label hero__kicker">Toys &amp; Learning Kits · <b lang="bn">শেখার খেলা</b></p>
+          <p className="label hero__kicker">Toys &amp; Learning Kits · <b lang="bn">স্ক্রিন বন্ধ, মজা চালু!</b></p>
           <h1 className="hero__wm"><Wordmark /></h1>
           <Reveal as="p" className="hero__line" text="Learn it. Play it. Love it." immediate delay={1.05} />
           <p className="hero__sub">2–6 boyosher bacchader jonno screen-free khela. Bangla guide card shoho.</p>

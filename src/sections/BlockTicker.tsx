@@ -5,7 +5,7 @@ import './BlockTicker.css'
 
 /** Big colour blocks band, tilted, reacts to scroll speed and direction. */
 export default function BlockTicker() {
-  const words: [text: string, bn?: boolean][] = [['Khelbo'], ['Shikhbo'], ['শেখার খেলা', true], ['Screen-free'], ['Checked ✓'], ['Goozoo!']]
+  const words: [text: string, bn?: boolean][] = [['Khelbo'], ['Shikhbo'], ['স্ক্রিন বন্ধ!', true], ['মজা চালু!', true], ['Screen-free'], ['Checked ✓'], ['Goozoo!']]
   const items = words.map(([w, bn], i) => (
     <Fragment key={w}>
       {bn ? <span lang="bn">{w}</span> : w}

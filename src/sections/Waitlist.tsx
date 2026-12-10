@@ -87,7 +87,7 @@ export default function Waitlist() {
             <div className="wl__done" role="status">
               <Face mood="excited" />
               <p className="display wl__done-t">Dhonnobad!</p>
-              <p>Launch-er din prothome apnake janabo. <span lang="bn">শেখার খেলা</span> shiggiri ashche.</p>
+              <p>Launch-er din prothome apnake janabo. <span lang="bn">স্ক্রিন বন্ধ, মজা চালু!</span></p>
             </div>
           ) : (
             <form className="wl__form" onSubmit={submit} noValidate>

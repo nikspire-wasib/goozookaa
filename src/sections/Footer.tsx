@@ -172,7 +172,7 @@ export default function Footer() {
         <div className="ft__top">
           <div className="ft__brand">
             <Wordmark className="ft__wm" logo />
-            <p className="ft__line">Learn it. Play it. Love it. · <span lang="bn">শেখার খেলা</span></p>
+            <p className="ft__line">Learn it. Play it. Love it. · <span lang="bn">স্ক্রিন বন্ধ, মজা চালু!</span></p>
             {SITE.email && <a className="display ft__mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>}
             <div className="ft__social">
               {socials.map(([s, u]) => <a key={s} href={u} target="_blank" rel="noopener noreferrer" className="ft__pill">{s}</a>)}
