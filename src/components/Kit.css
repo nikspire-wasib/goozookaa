@@ -1,0 +1,42 @@
+/* A learning-kit box drawn in CSS. Swap in a product photo later via Kit.image. */
+.kit {
+  aspect-ratio: 5 / 6;
+  --head: var(--ink);
+  background: var(--kc);
+  border: var(--rim-l) solid var(--ink);
+  border-radius: 7% 7% 9% 9% / 6% 6% 8% 8%;
+  box-shadow: var(--extrude-l);
+  position: relative;
+  container-type: inline-size;
+  text-align: center;
+  color: var(--ink);
+  overflow: visible;
+}
+.kit__lid {
+  position: absolute; left: -4%; right: -4%; top: -3%; height: 20%;
+  background: var(--kc); border: var(--rim-l) solid var(--ink); border-radius: 6cqw;
+  box-shadow: 0 1.6cqw 0 var(--ink);
+}
+.kit__lid::after { content: ''; position: absolute; left: 12%; right: 12%; top: 34%; height: 2.4cqw; border-radius: 9cqw; background: var(--white); opacity: .55; }
+.kit__wm { font-size: 10.5cqw; margin-top: 26%; }
+.kit__name { font: 800 17cqw/.92 var(--display); text-transform: uppercase; margin: 6% 0 0; white-space: pre-line; padding: 0 6%; }
+.kit__age {
+  position: absolute; left: 7%; bottom: 7%; margin: 0;
+  font: 700 4.6cqw/1 var(--text); letter-spacing: .06em; text-transform: uppercase;
+  background: var(--white); border: var(--rim) solid var(--ink); border-radius: 99px; padding: 2.6cqw 3.6cqw 2cqw;
+}
+.kit__badge {
+  position: absolute; right: 6%; bottom: 5%;
+  width: 30%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--fc); border: var(--rim) solid var(--ink);
+  display: grid; place-items: center;
+}
+.kit__soon {
+  position: absolute; top: -9%; right: -9%; z-index: 2;
+  width: 34%; aspect-ratio: 1; border-radius: 50%;
+  background: var(--white); border: var(--rim) solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+  display: grid; place-items: center; text-align: center;
+  font: 800 5.4cqw/.95 var(--display); text-transform: uppercase; rotate: 12deg;
+}
+.kit--photo { background: var(--white); overflow: hidden; }
+.kit--photo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }

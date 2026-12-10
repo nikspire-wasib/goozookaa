@@ -1,0 +1,29 @@
+.tk { overflow: hidden; width: 100%; }
+.tk__track { display: flex; width: max-content; will-change: transform; }
+
+/* thin text band */
+.tk--band { background: var(--sun); color: var(--ink); height: 42px; border-bottom: var(--rim) solid var(--ink); }
+.tk--band .tk__track { height: 100%; align-items: center; }
+.tk--band .tk__item { font: 700 14px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; padding: 3px 22px 0; display: flex; align-items: center; gap: 22px; white-space: nowrap; }
+.tk--band .tk__item::after { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); margin-top: -3px; }
+
+/* big colour blocks */
+.tk--blocks { padding: 22px 0; }
+.tk--blocks .tk__track { gap: 16px; padding-right: 16px; }
+.tk--blocks .tk__item {
+  font: 800 clamp(60px, 8.4vw, 140px)/1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: .16em .36em .02em;
+  border-radius: 32px;
+  border: var(--rim) solid var(--ink);
+  display: inline-flex; align-items: center; gap: .2em;
+  color: var(--ink);
+  background: var(--c);
+  box-shadow: var(--extrude-m);
+}
+.tk--blocks .tk__item:nth-child(5n+1) { --c: var(--sun); }
+.tk--blocks .tk__item:nth-child(5n+2) { --c: var(--coral); }
+.tk--blocks .tk__item:nth-child(5n+3) { --c: var(--teal); color: var(--cream); }
+.tk--blocks .tk__item:nth-child(5n+4) { --c: var(--grass); }
+.tk--blocks .tk__item:nth-child(5n+5) { --c: var(--sky); }

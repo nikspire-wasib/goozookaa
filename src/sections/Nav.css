@@ -1,0 +1,76 @@
+/* notch tab hanging from the top edge */
+.nav-notch {
+  /* absolute, not fixed: it belongs to the hero and scrolls away with the ticker it hangs from */
+  position: absolute; z-index: 50; top: calc(var(--frame) + 42px); left: 50%;
+  transform: translate(-50%, 0);
+  display: flex; align-items: center; gap: 36px;
+  padding: 12px 12px 12px 14px;
+  background: var(--ink); color: var(--cream);
+  border-radius: 0 0 36px 36px;
+}
+.nav__links { display: flex; gap: 30px; }
+.nav__link { font: 600 17px/1 var(--text); color: var(--cream); position: relative; overflow: hidden; height: 1.25em; padding-top: 2px; white-space: nowrap; }
+.nav__link span { display: block; transition: transform .45s var(--out); }
+.nav__link span::after { content: attr(data-text); position: absolute; left: 0; top: 110%; color: var(--sun); }
+.nav__link:hover span { transform: translateY(-110%); }
+.nav__cta {
+  white-space: nowrap;
+  height: 48px; padding: 2px 22px 0; border-radius: 999px; background: var(--sun); color: var(--ink);
+  font: 700 16px/1 var(--text); transition: transform var(--hover), background .3s;
+}
+.nav__cta:hover { transform: scale(1.12); background: var(--coral); }
+.nav__cta:active { transform: scale(1.04); }
+.nav__home { display: inline-flex; transition: transform var(--hover); }
+.nav__home:hover { transform: scale(1.15); }
+
+/* floating pill after scroll */
+.nav-pill {
+  position: fixed; z-index: 50; top: 18px; left: 50%;
+  transform: translate(-50%, -160%);
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; background: var(--ink); color: var(--cream);
+  border-radius: 999px;
+  transition: transform .5s var(--out);
+  box-shadow: 0 0 0 3px var(--cream);
+}
+.nav-pill.is-shown { transform: translate(-50%, 0); transition: transform .7s var(--spring); }
+.nav-pill__menu { display: flex; align-items: center; gap: 10px; height: 46px; padding: 2px 18px 0; border-radius: 999px; font: 600 16px/1 var(--text); color: var(--cream); transition: background .2s; }
+.nav-pill__menu:hover { background: rgba(248, 238, 219, .14); }
+.burger, .burger::before { display: block; width: 16px; height: 2.5px; border-radius: 2px; background: currentColor; position: relative; }
+.burger { transform: translateY(-4px); }
+.burger::before { content: ''; position: absolute; top: 6px; }
+
+/* full-screen menu: big tilted pills drop in */
+.menu {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.menu__close { position: absolute; top: 24px; right: 24px; height: 48px; padding: 2px 22px 0; border-radius: 999px; background: var(--sun); color: var(--ink); font: 700 16px/1 var(--text); transition: transform var(--hover); }
+.menu__close:hover { transform: scale(1.15); }
+.menu__list { list-style: none; margin: 0 22vw 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: min(1000px, 90vw); }
+.menu__pill { transform-origin: 30% 50%; }
+.menu__pill:nth-child(2) { margin-left: 4vw; }
+.menu__pill:nth-child(3) { margin-left: 1vw; }
+.menu__pill:nth-child(4) { margin-left: 7vw; }
+.menu__pill:nth-child(5) { margin-left: 3vw; }
+.menu__pill-in {
+  display: block; background: var(--c); color: var(--ink);
+  border: var(--rim) solid var(--cream);
+  font: 800 clamp(48px, 7.6vw, 116px)/1 var(--display); text-transform: uppercase; white-space: nowrap;
+  padding: .14em .42em .02em; border-radius: 999px;
+  transition: transform var(--hover);
+}
+.menu__pill-in:hover { transform: rotate(4deg) scale(1.08); }
+.menu__face { position: absolute; right: 6vw; top: 16vh; width: min(240px, 22vw); background: var(--sky); border: var(--rim-l) solid var(--cream); border-radius: 50%; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.menu__face .face { width: 70% !important; }
+
+@media (max-width: 1080px) { .nav__links { display: none; } .nav-notch { gap: 14px; } }
+@media (max-width: 760px) {
+  .nav__cta { height: 42px; padding: 2px 16px 0; font-size: 15px; }
+  .nav-pill__menu { padding: 2px 12px 0; }
+  .menu__face { display: none; }
+  .menu__list { margin-right: 0; }
+  .menu__pill-in { font-size: clamp(36px, 10.5vw, 64px); }
+}

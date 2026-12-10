@@ -1,0 +1,97 @@
+/* GOOZOOKAA — brand tokens */
+:root {
+  /* colour (brand brief) */
+  --ink: #0F3D47;        /* Night Teal: frame, rims, pupils, text */
+  --teal: #0F5C6E;       /* Deep Teal */
+  --sun: #FFC93C;        /* Sunny Yellow */
+  --coral: #FF7F6B;      /* Coral */
+  --sky: #5BC8E8;        /* Sky */
+  --grass: #7CC242;      /* Grass Green */
+  --cream: #F8EEDB;      /* Cream: panels */
+  --verm: #EB4418;       /* Vermilion: buy buttons and price ONLY */
+  --white: #FFFFFF;      /* eye whites, raised cards */
+  --raise: #FFF8EC;      /* cards and fields on a panel */
+  --quiet: #3E6670;      /* quiet text on cream (AA) */
+  --head: var(--ink);    /* display type colour; dark blocks reset it */
+
+  /* type */
+  --display: 'Baloo Da 2', 'Hind Siliguri', system-ui, sans-serif;
+  --text: 'Hind Siliguri', system-ui, sans-serif;
+  --lh-display: 1;
+
+  /* shape */
+  --r-s: 12px;
+  --r-m: 24px;
+  --r-l: 40px;
+  --r-xl: 56px;
+  --rim: 3px;
+  --rim-l: 5px;
+  --extrude-s: 4px 4px 0 var(--ink);
+  --extrude-m: 6px 6px 0 var(--ink);
+  --extrude-l: 9px 9px 0 var(--ink);
+
+  /* motion */
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --out: cubic-bezier(.22, 1, .36, 1);
+  --hover: .55s cubic-bezier(.22, 1, .36, 1);
+  --frame: clamp(8px, 1.2vw, 16px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--text);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; border-radius: 8px; }
+
+.display {
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: var(--lh-display);
+  letter-spacing: -.01em;
+  color: var(--head);
+  margin: 0;
+}
+.label {
+  font: 700 13px/1.2 var(--text);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.lead { font: 500 clamp(20px, 1.8vw, 28px)/1.4 var(--text); margin: 0; }
+[lang="bn"] { text-transform: none; }
+
+/* the whole site sits in a Night Teal frame */
+.frame { padding: 0 var(--frame); }
+.panel {
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: var(--r-l);
+  position: relative;
+  overflow: hidden;
+}
+.section { margin-top: var(--frame); }
+.wrap { width: min(1280px, 100% - 64px); margin: 0 auto; }
+@media (max-width: 520px) { .wrap { width: calc(100% - 40px); } }
+
+/* word reveal */
+.rv-line { display: block; overflow: hidden; padding: .08em 0 .1em; margin: -.08em 0 -.1em; }
+.rv-word { display: inline-block; will-change: transform; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

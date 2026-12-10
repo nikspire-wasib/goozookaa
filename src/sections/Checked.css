@@ -1,0 +1,33 @@
+.ck__panel {
+  background: var(--coral);
+  color: var(--ink); --head: var(--ink);
+  border-radius: var(--r-l);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center;
+  padding: clamp(80px, 9vw, 140px) clamp(28px, 6vw, 110px);
+  overflow: hidden;
+}
+.ck__title { font-size: clamp(40px, 7vw, 128px); margin-top: 18px; }
+.ck__lead { max-width: 460px; margin: 24px 0 28px; font-weight: 500; }
+.ck__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.ck__stack { position: relative; height: min(540px, 110vw); touch-action: pan-y; }
+.ck-card {
+  position: absolute; inset: 0; margin: auto;
+  width: min(440px, 100%); height: min(480px, 100%);
+  background: var(--cream); color: var(--ink); --head: var(--ink);
+  border: var(--rim) solid var(--ink); border-radius: var(--r-l);
+  box-shadow: var(--extrude-m);
+  padding: 34px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  rotate: var(--r);
+  translate: calc(var(--d) * 10px) calc(var(--d) * 12px);
+  transition: rotate .6s var(--out), translate .6s var(--out), scale var(--hover);
+  cursor: grab; user-select: none;
+}
+.ck-card.is-top:active { cursor: grabbing; }
+.ck-card.is-top:hover { rotate: 0deg; scale: 1.03; }
+.ck-card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+.ck-card__badge { width: 104px; aspect-ratio: 1; border-radius: 50%; border: var(--rim) solid var(--ink); display: grid; place-items: center; }
+.ck-card__n { font-size: 64px; line-height: .9; color: var(--teal); }
+.ck-card__q { font-size: clamp(30px, 2.8vw, 42px); line-height: 1.08; text-transform: none; letter-spacing: 0; }
+.ck-card__who { margin: 0; font: 700 15px/1.2 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 860px) { .ck__panel { grid-template-columns: minmax(0, 1fr); } .ck__stack { height: 500px; } }
+@media (max-width: 520px) { .ck-card { padding: 26px; } .ck__stack { height: 460px; } }

@@ -1,0 +1,16 @@
+.tips__panel { padding: clamp(80px, 9vw, 130px) 0; }
+.tips__head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; margin-bottom: 48px; }
+.tips__title { font-size: clamp(52px, 7.4vw, 124px); margin-top: 18px; }
+.tips__side { max-width: 380px; margin: 0; font-weight: 500; color: var(--quiet); }
+.tips__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tip {
+  background: var(--c); border: var(--rim) solid var(--ink); border-radius: var(--r-l); box-shadow: var(--extrude-m);
+  padding: 28px; display: flex; flex-direction: column; gap: 18px; min-height: 340px;
+  rotate: var(--t); transition: rotate .6s var(--out), scale var(--hover);
+}
+.tip:hover { rotate: 0deg; scale: 1.04; }
+.tip__tag { align-self: flex-start; background: var(--white); border: 2px solid var(--ink); border-radius: 99px; padding: 6px 12px 4px; font: 700 12px/1.2 var(--text); letter-spacing: .06em; text-transform: uppercase; }
+.tip__art { width: 92px; height: 92px; border-radius: 50%; background: var(--white); border: var(--rim) solid var(--ink); display: grid; place-items: center; }
+.tip__t { font-size: clamp(30px, 2.6vw, 40px); line-height: 1.02; text-transform: none; margin-top: auto; }
+.tip__d { margin: 0; font-weight: 500; }
+@media (max-width: 960px) { .tips__grid { grid-template-columns: 1fr; } .tip { min-height: 0; rotate: none; } }

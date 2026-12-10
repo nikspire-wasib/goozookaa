@@ -1,0 +1,15 @@
+.pol { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; }
+.pol__scrim { position: absolute; inset: 0; background: rgba(15, 61, 71, .72); }
+.pol__card {
+  position: relative; width: min(720px, 100%); max-height: min(86vh, 820px); overflow: auto; overscroll-behavior: contain;
+  background: var(--cream); border: var(--rim) solid var(--ink); border-radius: var(--r-l); box-shadow: var(--extrude-l);
+  padding: clamp(28px, 4vw, 48px);
+}
+.pol__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; padding-right: 64px; }
+.pol__tab { height: 44px; padding: 2px 18px 0; border-radius: 99px; border: var(--rim) solid var(--ink); background: var(--white); font: 700 15px/1 var(--text); }
+.pol__tab.is-on { background: var(--sun); box-shadow: 3px 3px 0 var(--ink); }
+.pol__close { position: absolute; top: 20px; right: 20px; width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: var(--cream); font: 700 20px/1 var(--text); }
+.pol__title { font-size: clamp(44px, 6vw, 72px); margin-bottom: 8px; }
+.pol__draft { display: inline-block; margin: 0 0 22px; padding: 6px 14px 4px; border-radius: 99px; background: var(--coral); border: 2px solid var(--ink); font: 700 13px/1.2 var(--text); }
+.pol__body p, .pol__body li { margin: 0 0 12px; }
+.pol__body ul { padding-left: 1.2em; margin: 0 0 12px; }
